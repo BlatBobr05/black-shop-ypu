@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: black-shop
+    runtime: rust
+    rootDir: server
+    buildCommand: cargo build --release
+    startCommand: cargo run --release
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
